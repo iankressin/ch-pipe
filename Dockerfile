@@ -38,5 +38,7 @@ COPY --from=builder /app/dist ./dist
 COPY migrations ./migrations
 COPY migrations ./dist/migrations
 
+EXPOSE 9090
+
 # Default command
 CMD ["sh", "-lc", "node dist/index.js"]
