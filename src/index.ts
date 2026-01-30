@@ -5,6 +5,7 @@ import { commonAbis, evmDecoder, evmPortalSource } from '@subsquid/pipes/evm'
 import { clickhouseTarget } from '@subsquid/pipes/targets/clickhouse'
 import { z } from 'zod'
 import { serializeJsonWithBigInt, toSnakeKeysArray } from './utils/index.js'
+import { metricsServer } from '@subsquid/pipes/metrics/node'
 
 const env = z
   .object({
@@ -38,6 +39,7 @@ const erc20Transfers = evmDecoder({
 export async function main() {
   await evmPortalSource({
     portal: 'https://portal.sqd.dev/datasets/ethereum-mainnet',
+    metrics: metricsServer(),
   })
     .pipeComposite({
       erc20Transfers,
